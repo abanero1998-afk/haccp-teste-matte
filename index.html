@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>HACCP Teste Matte Pro</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <!-- Splash / Loading -->
+  <div id="splash" class="splash">
+    <div class="splash-content">
+      <div class="logo-big">🧪</div>
+      <h1>HACCP Teste Matte</h1>
+      <p>Sistema Professionale di Controllo</p>
+      <div class="loader"></div>
+    </div>
+  </div>
+
+  <!-- App Container -->
+  <div id="app" class="app hidden">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <button id="btn-back" class="btn-icon hidden" onclick="goHome()">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <h1 id="page-title">HACCP Teste Matte</h1>
+      </div>
+      <div class="header-right">
+        <button class="btn-icon" onclick="toggleNotifications()" title="Notifiche">
+          <i class="fas fa-bell"></i>
+          <span id="notif-badge" class="badge hidden">0</span>
+        </button>
+        <button class="btn-icon" onclick="toggleSound()" title="Suono">
+          <i id="sound-icon" class="fas fa-volume-up"></i>
+        </button>
+        <button class="btn-icon" onclick="exportData()" title="Esporta dati">
+          <i class="fas fa-download"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Home Page - Cards -->
+    <main id="home" class="page active">
+      <div class="welcome">
+        <h2>Benvenuto in HACCP Pro</h2>
+        <p id="current-date"></p>
+      </div>
+      <div class="cards-grid">
+        <div class="card" onclick="openModule('fornitori')">
+          <div class="card-icon" style="background: linear-gradient(135deg, #0ea5e9, #0284c7)">
+            <i class="fas fa-truck"></i>
+          </div>
+          <h3>Fornitori</h3>
+          <p>Lista e gestione fornitori</p>
+        </div>
+        <div class="card" onclick="openModule('timer')">
+          <div class="card-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706)">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h3>Timer</h3>
+          <p>Moduli timer multipli</p>
+        </div>
+        <div class="card" onclick="openModule('pulizia')">
+          <div class="card-icon" style="background: linear-gradient(135deg, #10b981, #059669)">
+            <i class="fas fa-broom"></i>
+          </div>
+          <h3>Pulizia</h3>
+          <p>Checklist e scadenze</p>
+        </div>
+        <div class="card" onclick="openModule('scadenze')">
+          <div class="card-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626)">
+            <i class="fas fa-calendar-times"></i>
+          </div>
+          <h3>Scadenze</h3>
+          <p>Controllo prodotti</p>
+        </div>
+        <div class="card" onclick="openModule('frigoriferi')">
+          <div class="card-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb)">
+            <i class="fas fa-snowflake"></i>
+          </div>
+          <h3>Frigoriferi</h3>
+          <p>Temperatura e log</p>
+        </div>
+        <div class="card" onclick="openModule('olio')">
+          <div class="card-icon" style="background: linear-gradient(135deg, #eab308, #ca8a04)">
+            <i class="fas fa-oil-can"></i>
+          </div>
+          <h3>Controllo Olio</h3>
+          <p>Qualità e filtri</p>
+        </div>
+        <div class="card" onclick="openModule('tracciabilita')">
+          <div class="card-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed)">
+            <i class="fas fa-qrcode"></i>
+          </div>
+          <h3>Tracciabilità</h3>
+          <p>Lotti e prodotti</p>
+        </div>
+        <div class="card" onclick="openModule('etichetta')">
+          <div class="card-icon" style="background: linear-gradient(135deg, #ec4899, #db2777)">
+            <i class="fas fa-tags"></i>
+          </div>
+          <h3>Etichetta Rapida</h3>
+          <p>Stampa etichette</p>
+        </div>
+        <div class="card" onclick="openModule('abbattimento')">
+          <div class="card-icon" style="background: linear-gradient(135deg, #06b6d4, #0891b2)">
+            <i class="fas fa-temperature-low"></i>
+          </div>
+          <h3>Abbattimento</h3>
+          <p>Log e controlli</p>
+        </div>
+        <div class="card" onclick="openModule('report')">
+          <div class="card-icon" style="background: linear-gradient(135deg, #64748b, #475569)">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <h3>Report</h3>
+          <p>Export e storico</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Module: Fornitori -->
+    <main id="fornitori" class="page">
+      <div class="module-header">
+        <button class="btn primary" onclick="showForm('fornitore')">
+          <i class="fas fa-plus"></i> Nuovo Fornitore
+        </button>
+      </div>
+      <div id="fornitori-list" class="list-container"></div>
+    </main>
+
+    <!-- Module: Timer -->
+    <main id="timer" class="page">
+      <div class="module-header">
+        <button class="btn primary" onclick="addTimer()">
+          <i class="fas fa-plus"></i> Nuovo Timer
+        </button>
+      </div>
+      <div id="timers-container" class="timers-grid"></div>
+    </main>
+
+    <!-- Module: Pulizia -->
+    <main id="pulizia" class="page">
+      <div class="module-header">
+        <button class="btn primary" onclick="showForm('pulizia')">
+          <i class="fas fa-plus"></i> Nuova Checklist
+        </button>
+      </div>
+      <div id="pulizia-list" class="list-container"></div>
+    </main>
+
+    <!-- Module: Scadenze -->
+    <main id="scadenze" class="page">
+      <div class="module-header">
+        <button class="btn primary" onclick="showForm('scadenza')">
+          <i class="fas fa-plus"></i> Nuovo Prodotto
+        </button>
+        <button class="btn secondary" onclick="checkAllScadenze()">
+          <i class="fas fa-sync"></i> Controlla
+        </button>
+      </div>
+      <div id="scadenze-list" class="list-container"></div>
+    </main>
+
+    <!-- Module: Frigoriferi -->
+    <main id="frigoriferi" class="page">
+      <div class="module-header">
+        <button class="btn primary" onclick="showForm('frigo')">
+          <i class="fas fa-plus"></i> Nuovo Frigo
+        </button>
+        <button class="btn secondary" onclick="showForm('temp-log')">
+          <i class="fas fa-thermometer-half"></i> Registra Temp
+        </button>
+      </div>
+      <div id="frigoriferi-list" class="list-container"></div>
+      <h3 class="section-title">Ultimi Log Temperature</h3>
+      <div id="temp-logs" class="list-container"></div>
+    </main>
+
+    <!-- Module: Olio -->
+    <main id="olio" class="page">
+      <div class="module-header">
+        <button class="btn primary" onclick="showForm('olio')">
+          <i class="fas fa-plus"></i> Nuovo Controllo
+        </button>
+      </div>
+      <div id="olio-list" class="list-container"></div>
+    </main>
+
+    <!-- Module: Tracciabilità -->
+    <main id="tracciabilita" class="page">
+      <div class="module-header">
+        <button class="btn primary" onclick="showForm('lotto')">
+          <i class="fas fa-plus"></i> Nuovo Lotto
+        </button>
+      </div>
+      <div id="tracciabilita-list" class="list-container"></div>
+    </main>
+
+    <!-- Module: Etichetta Rapida -->
+    <main id="etichetta" class="page">
+      <div class="etichetta-form">
+        <div class="form-group">
+          <label>Nome Prodotto *</label>
+          <input type="text" id="label-nome" placeholder="Es. Salsa di pomodoro">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Data Produzione</label>
+            <input type="date" id="label-prod">
+          </div>
+          <div class="form-group">
+            <label>Data Scadenza</label>
+            <input type="date" id="label-scad">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Lotto</label>
+            <input type="text" id="label-lotto" placeholder="Lotto">
+          </div>
+          <div class="form-group">
+            <label>Operator</label>
+            <input type="text" id="label-operatore" placeholder="Nome">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Note / Conservazione</label>
+          <input type="text" id="label-note" placeholder="Es. Conservare in frigo 0-4°C">
+        </div>
+        <div class="form-group">
+          <label>Quantità etichette</label>
+          <input type="number" id="label-qty" value="1" min="1" max="20">
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" onclick="generaEtichetta()">
+            <i class="fas fa-print"></i> Genera & Stampa
+          </button>
+          <button class="btn secondary" onclick="previewEtichetta()">
+            <i class="fas fa-eye"></i> Anteprima
+          </button>
+        </div>
+      </div>
+      <div id="label-preview" class="label-preview hidden"></div>
+    </main>
+
+    <!-- Module: Abbattimento -->
+    <main id="abbattimento" class="page">
+      <div class="module-header">
+        <button class="btn primary" onclick="showForm('abbattimento')">
+          <i class="fas fa-plus"></i> Nuovo Ciclo
+        </button>
+      </div>
+      <div id="abbattimento-list" class="list-container"></div>
+    </main>
+
+    <!-- Module: Report -->
+    <main id="report" class="page">
+      <div class="report-cards">
+        <div class="report-card">
+          <h3>Export Completo</h3>
+          <p>Scarica tutti i dati in JSON</p>
+          <button class="btn primary" onclick="exportData()">Esporta JSON</button>
+        </div>
+        <div class="report-card">
+          <h3>Report Mensile</h3>
+          <p>Genera report testo per ispezioni</p>
+          <button class="btn primary" onclick="generaReport()">Genera Report</button>
+        </div>
+        <div class="report-card">
+          <h3>Svuota Dati</h3>
+          <p>Attenzione: elimina tutto</p>
+          <button class="btn danger" onclick="clearAllData()">Svuota Tutto</button>
+        </div>
+      </div>
+      <div id="report-output" class="report-output hidden"></div>
+    </main>
+
+    <!-- Modal Form -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modal-title">Form</h2>
+          <button class="btn-icon" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+        <div class="modal-footer">
+          <button class="btn secondary" onclick="closeModal()">Annulla</button>
+          <button class="btn primary" id="modal-save" onclick="saveForm()">Salva</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notification Panel -->
+    <div id="notif-panel" class="notif-panel hidden">
+      <div class="notif-header">
+        <h3>Notifiche</h3>
+        <button class="btn-icon" onclick="clearNotifications()"><i class="fas fa-trash"></i></button>
+      </div>
+      <div id="notif-list" class="notif-list"></div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <!-- Print area for labels (hidden) -->
+  <div id="print-area" class="print-area"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
